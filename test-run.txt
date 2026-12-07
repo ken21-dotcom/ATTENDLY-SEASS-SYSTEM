@@ -1,0 +1,509 @@
+
+> test
+> node tools/run-checks.js && npm run test:php
+
+
+JavaScript syntax
+  ok    student-attendance-system\js\administrator-panel.js
+  ok    student-attendance-system\js\api.js
+  ok    student-attendance-system\js\auth-hero.js
+  ok    student-attendance-system\js\auth.js
+  ok    student-attendance-system\js\components\consequence-modal.js
+  ok    student-attendance-system\js\components\status-badge.js
+  ok    student-attendance-system\js\data.js
+  ok    student-attendance-system\js\event-time-helper.js
+  ok    student-attendance-system\js\fingerprint-enrollment.js
+  ok    student-attendance-system\js\kiosk.js
+  ok    student-attendance-system\js\reports.js
+  ok    student-attendance-system\js\reset-password.js
+  ok    student-attendance-system\js\ssc.js
+  ok    student-attendance-system\js\student.js
+  ok    student-attendance-system\js\ui.js
+  ok    student-attendance-system\js\vendor\xlsx.full.min.js
+
+Inline script blocks
+  ok    24 inline blocks across 19 pages parse
+
+CSS braces
+  ok    app-shell.css
+  ok    auth.css
+  ok    components.css
+  ok    dark-style.css
+  ok    dashboard-hover.css
+  ok    frontend-refresh.css
+  ok    kiosk.css
+  ok    reports.css
+  ok    reset.css
+  ok    role-dashboard.css
+  ok    ssc.css
+  ok    stat-card.css
+  ok    student-dashboard.css
+  ok    styles.css
+  ok    variables.css
+
+PHP braces
+  ok    attendly-backend\config\config.example.php
+  ok    attendly-backend\config\config.php
+  ok    attendly-backend\config\db.php
+  ok    attendly-backend\config\session.php
+  ok    attendly-backend\db\migrate.php
+  ok    attendly-backend\public\index.php
+  ok    attendly-backend\public\soap-server.php
+  ok    attendly-backend\router.php
+  ok    attendly-backend\scripts\cleanup-sessions.php
+  ok    attendly-backend\scripts\init-queue.php
+  ok    attendly-backend\scripts\integration-test.php
+  ok    attendly-backend\scripts\rename_db.php
+  ok    attendly-backend\scripts\reset-for-defense.php
+  ok    attendly-backend\scripts\test-matcher.php
+  ok    attendly-backend\src\Auth.php
+  ok    attendly-backend\src\ConfigGuard.php
+  ok    attendly-backend\src\LoginThrottle.php
+  ok    attendly-backend\src\Mailer.php
+  ok    attendly-backend\src\MatchingService.php
+  ok    attendly-backend\src\PHPMailer\Exception.php
+  ok    attendly-backend\src\PHPMailer\PHPMailer.php
+  ok    attendly-backend\src\PHPMailer\SMTP.php
+  ok    attendly-backend\src\ProgramCatalog.php
+  ok    attendly-backend\src\PublicIdGenerator.php
+  ok    attendly-backend\src\RateLimiter.php
+  ok    attendly-backend\src\Repository.php
+  ok    attendly-backend\src\Response.php
+  ok    attendly-backend\src\routes.php
+  ok    attendly-backend\src\Validator.php
+  ok    attendly-backend\worker.php
+
+Asset references
+  ok    20 unique local asset references resolve
+
+No duplicate stylesheet loads
+  ok    no page loads a stylesheet that styles.css already imports
+
+api.js load order
+  ok    every page loads api.js exactly once, before data.js
+
+No stale script filenames
+  ok    no references to admin.js / admin-panel.js
+
+escaping.test.js
+  27 escaping assertions passed
+
+api-contract.test.js
+  160 contract assertions passed
+
+hydration.test.js
+  76 hydration assertions passed
+
+fingerprint-scan.test.js
+  105 fingerprint scan assertions passed
+
+data-storage.test.js
+  16 storage assertions passed
+
+first-run.test.js
+  65 auth-flow assertions passed
+
+d5-ui.test.js
+  Admin student approvals
+    ok    pending registrations table exists
+    ok    pending count badge exists
+    ok    pending refresh control exists
+    ok    student table exposes status
+    ok    local Add Student modal is gone
+    ok    local Add Student form is gone
+    ok    CSV import modal is gone
+    ok    CSV import form is gone
+    ok    pending list uses the filtered API
+    ok    approve and reject call the status API
+    ok    student deactivate/reactivate call the status API
+    ok    local deleteStudent handler is gone
+    ok    pending rows are excluded from the main student list
+    ok    main student table has six columns
+  
+  Admin officer creation
+    ok    officer first-name field exists
+    ok    officer last-name field exists
+    ok    officer email field exists
+    ok    officer position field exists
+    ok    officer password field is a password input
+    ok    officer password requires eight characters
+    ok    officer creation calls the API helper
+    ok    officer create payload includes every API field
+    ok    officer status actions use the status API
+    ok    local deleteOfficer handler is gone
+    ok    no default password is advertised
+  
+  SSC student records and officer cleanup
+    ok    SSC officer management page is deleted
+    ok    no SSC page or script links to the deleted officer page
+    ok    SSC student page has no Add Student modal
+    ok    SSC student page has no Add Student form
+    ok    SSC student page has a read-only Fingerprint column
+    ok    SSC student table has five columns
+    ok    SSC deleteUser handler is gone
+    ok    SSC officer table handler is gone
+    ok    SSC officer form handler is gone
+    ok    SSC dashboard has no officer search target
+    ok    shared search has no default officer target
+  
+  Password cleanup
+    ok    administrator-panel.js has no password123
+    ok    ssc.js has no password123
+    ok    config.example.php has no default admin block
+    ok    config.php has no default admin block
+    ok    config.example.php has no seeded password123
+    ok    config.php has no seeded password123
+  
+  API and backend contracts
+    ok    api.listUsers accepts status and role filters
+    ok    api.updateUserStatus uses PATCH
+    ok    api.createOfficer posts to the officer endpoint
+    ok    api.js no longer exposes a student create helper
+    ok    api.js no longer lists a student create path
+    ok    api.js documents officer status changes as synced
+    ok    pending accounts can be rejected as inactive
+  
+  49 D5 source checks passed.
+
+global-search.test.js
+  4 global-search assertions passed
+
+d6-id-normalization.test.js
+  26 id-normalization assertions passed
+
+student-org.test.js
+  22 student-org assertions passed
+
+student-attendance-rate.test.js
+  Ended-event detection
+    ok    past event has ended
+    ok    future event has not ended
+    ok    event still in progress has not ended
+    ok    event ending exactly now counts as ended
+    ok    event without an end time is not counted until its day is over
+    ok    past event without an end time has ended
+    ok    malformed dates are ignored
+  
+  Attendance rate
+    ok    no events and no check-ins is 0%
+    ok    one ended event, one present check-in is 100%
+    ok    one ended event, absent only is 0%
+    ok    a late check-in counts as attended
+    ok    future events do not lower the rate
+    ok    two ended events, one present is 50%
+    ok    an in-progress event is not counted as an absence
+    ok    an in-progress event does not dilute an ended event
+    ok    check-ins floor the denominator when events are missing
+    ok    two of three ended events is 67% (rounded)
+    ok    AM and PM rows for one four-point event count once, while another completed event counts as an absence
+    ok    student dashboard present total counts one attended event once across AM and PM rows
+  
+  Dashboard wires the helper in
+    ok    loadStudentDashboard calls calculateAttendanceRate
+    ok    the old all-events denominator is gone
+  
+  Optional event display
+    ok    an ended optional no-show is Unrecorded, not Absent
+    ok    an ended mandatory no-show is still Absent
+  
+  Attendance-rate test summary
+    23 assertions passed, 0 FAILED
+  All attendance-rate assertions passed.
+
+api-csrf.test.js
+  15 CSRF recovery assertions passed
+
+contrast-check.js
+  LIGHT THEME  (app pages / auth screens)
+    ok    body text               10.35:1  (min 4.5)  #334155 on #ffffff  (primary copy on cards)
+    ok    muted text               4.76:1  (min 4.5)  #64748b on #ffffff  (default secondary + label colour)
+    ok    muted on card            4.76:1  (min 4.5)  #64748b on #ffffff
+    ok    muted on app bg          4.55:1  (min 4.5)  #64748b on #f8fafc  (metadata outside cards)
+    ok    heading text            17.85:1  (min 4.5)  #0f172a on #ffffff  (card + page headings)
+    ok    success text             4.75:1  (min 4.5)  #0c835c on #ffffff
+    ok    warning text             4.84:1  (min 4.5)  #b45309 on #fffbeb  (severity pill / icon)
+    ok    danger text              4.52:1  (min 4.5)  #da2323 on #fef2f2  (suspension pill / icon)
+    ok    probation text           4.51:1  (min 4.5)  #c64a0a on #fff7ed  (probation pill / icon)
+    ok    accent chip              4.51:1  (min 4.5)  #0c835c on #ecfdf5
+    ok    info chip                4.75:1  (min 4.5)  #2563eb on #eff6ff  (activity feed: enrollment icon)
+    ok    violet chip              5.31:1  (min 4.5)  #7c3aed on #faf5ff  (activity feed: status icon)
+    ok    warning badge fill       7.18:1  (min 4.5)  #212529 on #f59e0b  (dark label on the fill)
+    ok    probation badge fill     5.50:1  (min 4.5)  #212529 on #f97316  (dark label (white would be 2.95:1))
+    ok    suspension badge fill    4.51:1  (min 4.5)  #ffffff on #eb1616  (white label in light theme)
+    ok    input border             3.00:1  (min 3)  #7f97b5 on #ffffff  (field boundary (required))
+    ok    focus ring               3.39:1  (min 3)  #0e9f6e on #ffffff  (focus indicator)
+    ADVIS  card border              1.18:1  (min 3)  #e2e8f0 on #f8fafc  (decorative only (advisory))  -> #7793b9 (3.01:1, was #e2e8f0)
+    ok    heading (auth)          15.18:1  (min 4.5)  #1e1e1e on #f7f4ed  (login + sign-up heading)
+    ok    subtext (auth)           4.84:1  (min 4.5)  #5f6f66 on #f7f4ed  (login + sign-up subheading)
+    ok    field label (auth)       4.84:1  (min 4.5)  #5f6f66 on #f7f4ed  (uppercase field labels)
+    ok    link (auth)              8.82:1  (min 4.5)  #1a4d3a on #f7f4ed  (links on the auth panel)
+    ok    strength: risk (auth)    4.93:1  (min 4.5)  #c33535 on #f7f4ed  (sign-up strength meter)
+    ok    submit label (auth)      9.69:1  (min 4.5)  #ffffff on #1a4d3a  (white on the solid green CTA)
+    ok    input prefix (auth)      5.31:1  (min 4.5)  #5f6f66 on #ffffff  (@ / lock prefix)
+    ok    password toggle (auth)   4.96:1  (min 4.5)  #5f6f66 on #f4f8f6  (reveal control)
+    ADVIS  fog boundary (auth)      2.24:1  (min 3)  #9ca8a0 on #f7f4ed  (borders only (advisory))  -> #829187 (3.01:1, was #9ca8a0)
+  
+  DARK THEME  (app pages / auth screens)
+    ok    body text               11.75:1  (min 4.5)  #cbd5e1 on #121c16  (primary copy on cards)
+    ok    muted text               5.87:1  (min 4.5)  #94a3b8 on #1a2a20  (default secondary + label colour)
+    ok    muted on card            6.81:1  (min 4.5)  #94a3b8 on #121c16
+    ok    muted on app bg          7.41:1  (min 4.5)  #94a3b8 on #0a120e  (metadata outside cards)
+    ok    heading text            16.68:1  (min 4.5)  #f8fafc on #121c16  (card + page headings)
+    ok    success text            11.02:1  (min 4.5)  #19e6cf on #121c16
+    ok    warning text             9.18:1  (min 4.5)  #fbbf24 on #2a250f  (severity pill / icon)
+    ok    danger text              6.27:1  (min 4.5)  #f87171 on #2a1416  (suspension pill / icon)
+    ok    probation text           7.42:1  (min 4.5)  #fb923c on #2a1a0a  (probation pill / icon)
+    ok    accent chip              9.72:1  (min 4.5)  #19e6cf on #0a2a1f
+    ok    info chip                8.11:1  (min 4.5)  #93c5fd on #1a2a3a  (activity feed: enrollment icon)
+    ok    violet chip              8.70:1  (min 4.5)  #c4b5fd on #2a1a3a  (activity feed: status icon)
+    ok    warning badge fill       9.24:1  (min 4.5)  #212529 on #fbbf24  (dark label on the fill)
+    ok    probation badge fill     6.82:1  (min 4.5)  #212529 on #fb923c  (dark label (white would be 2.95:1))
+    ok    suspension badge fill    5.58:1  (min 4.5)  #212529 on #f87171  (dark label in dark theme)
+    ok    input border             4.04:1  (min 3)  #677b98 on #121c16  (field boundary (required))
+    ok    focus ring               5.15:1  (min 3)  #0e9f6e on #121c16  (focus indicator)
+    ADVIS  card border              1.42:1  (min 3)  #22332a on #0a120e  (decorative only (advisory))  -> #66997e (5.81:1, was #22332a)
+    ok    heading (auth)          14.91:1  (min 4.5)  #ecebe4 on #0f1a14  (login + sign-up heading)
+    ok    subtext (auth)           4.53:1  (min 4.5)  #71857a on #0f1a14  (login + sign-up subheading)
+    ok    field label (auth)       4.53:1  (min 4.5)  #71857a on #0f1a14  (uppercase field labels)
+    ok    link (auth)              9.05:1  (min 4.5)  #4fce9f on #0f1a14  (links on the auth panel)
+    ok    strength: risk (auth)    6.44:1  (min 4.5)  #f87171 on #0f1a14  (sign-up strength meter)
+    ok    submit label (auth)      9.69:1  (min 4.5)  #ffffff on #1a4d3a  (white on the solid green CTA)
+    ok    input prefix (auth)      6.98:1  (min 4.5)  #9fb0a6 on #18251f  (@ / lock prefix)
+    ok    password toggle (auth)   6.98:1  (min 4.5)  #9fb0a6 on #18251f  (reveal control)
+    ok    fog boundary (auth)      7.84:1  (min 3)  #9fb0a6 on #0f1a14  (borders only (advisory))
+  
+  3 advisory pair(s) below target (decorative only).
+  All 54 required contrast pairs pass.
+
+All checks passed.
+
+> test:php
+> php tools/validator.test.php && php tools/pending-verification.test.php && php tools/fingerprint-enrollment-state.test.php && php tools/attendance-checkin.api.test.php && php tools/announcement-sync.test.php && php tools/four-point-history.test.php && php tools/four-point-cycle.test.php && php tools/worker-job.test.php && php tools/phase3a-login.test.php && php tools/scope-login.test.php && php tools/auth-officer-login.api.test.php
+
+validator.test.php
+  ok    name trims surrounding whitespace
+  ok    name accepts Unicode letters and name punctuation
+  ok    name accepts combining marks
+  ok    name accepts 150 characters
+  ok    name rejects fewer than 2 characters
+  ok    name rejects more than 150 characters
+  ok    name rejects digits
+  ok    name rejects non-strings
+  ok    email trims and lowercases
+  ok    email accepts a tagged address
+  ok    email rejects malformed addresses
+  ok    email rejects more than 190 characters
+  ok    email rejects non-strings
+  ok    email reports the custom field name
+  ok    student id accepts the seeded format
+  ok    student id trims surrounding whitespace
+  ok    student id rejects missing hyphen
+  ok    student id rejects short sequence
+  ok    student id rejects long sequence
+  ok    student id rejects non-digits
+  ok    student id rejects non-strings
+  ok    kiosk student id accepts the five-digit suffix
+  ok    kiosk student id accepts the full stored format
+  ok    kiosk student id rejects incomplete and malformed values
+  ok    password accepts a policy-compliant value
+  ok    password preserves surrounding whitespace
+  ok    password accepts exactly 72 bytes
+  ok    password rejects fewer than 10 bytes
+  ok    password rejects more than 72 bytes
+  ok    password requires both letter cases
+  ok    password requires a number
+  ok    password requires a symbol
+  ok    password rejects an empty string
+  ok    password rejects non-strings
+  ok    event id accepts an integer
+  ok    event id accepts a numeric string with leading zeroes
+  ok    event id trims a numeric string
+  ok    event id rejects zero
+  ok    event id rejects negatives
+  ok    event id rejects non-numeric strings
+  ok    event id rejects floats
+  ok    event id rejects booleans
+  ok    event id rejects values above the unsigned int range
+  ok    event id rejects arrays
+  ok    descriptor accepts exactly 128 finite numbers
+  ok    descriptor casts integers to floats
+  ok    descriptor rejects fewer than 128 numbers
+  ok    descriptor rejects more than 128 numbers
+  ok    descriptor rejects numeric strings
+  ok    descriptor rejects NAN
+  ok    descriptor rejects INF
+  ok    descriptor rejects associative arrays
+  ok    descriptor rejects non-arrays
+
+53 validator assertions passed.
+pending-verification.test.php
+[mailer] skipped send to test recipient pending.verify.0c71e40b@example.test
+  ok    pending registration is created
+  ok    new pending account starts unverified
+[mailer] skipped send to test recipient pending.verify.0c71e40b@example.test
+  ok    re-registering a pending email reports success
+  ok    re-registering keeps the same account id
+  ok    password hash is not replaced
+  ok    display name is not replaced
+  ok    student profile is not replaced
+  ok    approving an unverified student returns email_not_verified
+  ok    a fresh OTP was issued on resend
+  ok    OTP verification succeeds
+  ok    verification timestamp is stored
+  ok    approving a verified student succeeds
+  ok    verified student becomes active
+  ok    listUsers exposes emailVerified for the approved student
+  ok    reusing a student ID with a different email returns duplicate_student_id
+
+15 pending-verification assertions passed, 0 FAILED.
+fingerprint-enrollment-state.test.php
+  ok    9 of 10 named fingers remains incomplete
+  ok    9 enrolled fingers keep two templates each
+  ok    10 fingers with 2 templates each count as 10 of 10
+  ok    10/10 stores 20 templates, two per finger
+  ok    two templates for one finger count as one finger, not two
+  ok    re-enrolling one finger keeps a full student at 10 of 10
+  ok    re-enrolling one finger replaces both templates for only that finger
+  ok    legacy flat template arrays stay finger-unknown and count as incomplete
+  ok    legacy unknown templates are preserved when named fingers are added
+  ok    a newly named finger keeps both of its templates
+10 enrollment state assertions passed.
+attendance-checkin.api.test.php
+  ok    registration creates student accounts
+  ok    registration issues a sequential STUD public id
+  ok    a student with no fingerprint gets a clear 400 instead of a 1:N search
+  ok    anonymous cannot enroll a fingerprint
+  ok    a student cannot enroll a fingerprint
+  ok    an SSC officer cannot enroll or reset fingerprint data
+  ok    an SSC officer can narrow users by status but not by role
+  ok    9 of 10 fingers remains incomplete in the backend status
+  ok    9/10 fingerprint check-in is rejected and does not record attendance
+  ok    manual attendance still works for a 9/10 student
+  ok    adding the tenth finger marks the student complete
+  ok    10/10 means ten fingers with two templates each
+  ok    a 10/10 student can check in by fingerprint
+  ok    duplicate fingerprint attendance is still rejected
+  ok    re-enrolling one finger preserves 10/10 and remains usable
+  ok    legacy flat templates count as 0/10 until named fingers are enrolled
+  ok    legacy templates stay unknown while named fingers complete the enrollment
+  ok    enrolling a finger already registered to another student is rejected with 409
+  ok    another fully enrolled student fingerprint is rejected for the typed ID
+  ok    suffix collision resolves against both students by fingerprint
+  ok    five-digit lookup with no matching student returns ID not found
+  ok    staff listing reports 10/10 without exposing fingerprint templates
+  ok    resetting fingerprint enrollment clears template and resets count to 0/10
+  ok    events expose EVNT public ids
+  ok    login and /auth/me expose the student public id
+  ok    student profile save treats contactNumber as optional
+  ok    student profile save rejects an email or phone owned by another user
+  ok    correction requests require a real proof image
+  ok    correction request stores proof and hides the image from list responses
+  ok    proof endpoint returns the image to the owner and staff only
+  ok    oversized proof images are rejected before decoding
+  ok    correction requests reject a null or empty proof image
+  ok    a student cannot view another student proof image
+  ok    a student cannot review a correction request
+  ok    sanction report endpoint returns the semester matrix
+  ok    student can read only their own absence-based sanction status
+  ok    manual check-in fallback still works
+  ok    login is CSRF-exempt but authenticated writes are not
+  ok    a CORS preflight is answered before the route table
+  ok    a temporary password blocks every route except the change flow
+
+40 API assertions passed.
+  ok    event announcement is returned while its event exists
+  ok    general announcement is returned
+  ok    orphaned event announcement is hidden
+  ok    deleting an event removes its announcement rows
+  ok    deleted event no longer appears in announcements
+
+All 5 announcement-sync assertions passed.
+four-point-history.test.php
+  ok    four_point history has one row for the event
+  ok    four_point history total matches the returned rows
+  ok    history keeps the earliest check-in
+  ok    history keeps the latest check-out
+  ok    correction request is not duplicated
+  ok    correction current check-in is the earliest scan
+
+6 four-point history assertions passed, 0 FAILED.
+four-point-cycle.test.php
+[mailer] skipped send to test recipient fourpoint.cycle.student@example.test
+  ok    scan 1 (AM in) is accepted
+  ok    scan 1 records AM time in
+  ok    scan 2 (AM out) is accepted mid-event
+  ok    scan 2 closes the AM pair
+  ok    scan 3 (PM in) is accepted after the check-in window
+  ok    scan 3 records PM time in
+  ok    scan 4 (PM out) completes the cycle
+  ok    scan 4 closes the PM pair
+  ok    the cycle is stored as two scan pairs
+  ok    stored scan numbers are the two completed pairs
+  ok    both stored pairs are checked out
+  ok    a fifth scan is refused
+[mailer] skipped send to test recipient fourpoint.cycle.student@example.test
+  ok    in_out check-in is accepted
+  ok    in_out check-out keeps the end-anchored window
+  ok    four_point refuses a scan before the event opens
+
+15 four-point cycle assertions passed, 0 FAILED.
+worker-job.test.php
+  ok    queued job reaches completed
+  ok    worker records the audit entry
+  ok    audit entry targets the correction request
+  ok    audit entry marks the payload processed
+  ok    worker notifies the active administrator
+  ok    notification has the correction type
+  ok    notification message names the correction
+
+7 worker assertions passed, 0 FAILED.
+Phase 3a: Role Mappings and Login Tests
+
+Role Mappings (db -> client):
+......
+Role Mappings (client -> db):
+......
+Round-trip Tests:
+......
+Officer Status Method (via private officerStatus):
+..
+Database Structure Tests:
+......
+26 assertions passed
+Scope values after login:
+...
+Scope values from currentUser():
+...
+6 assertions passed
+Phase 3a: Officer Login API Tests
+
+Server started on 127.0.0.1:63886
+
+Setting up test users...
+Created 7 test users
+
+Login Tests:
+PASS: Pending SSC officer blocked (403)
+PASS: Pending officer error code
+PASS: Rejected officer blocked (403)
+PASS: Rejected officer error code
+PASS: Deactivated officer blocked (403)
+PASS: Deactivated officer error code
+PASS: Pending PSITS officer blocked (403)
+PASS: Pending PSITS officer error code
+PASS: Approved SSC officer logs in (200)
+PASS: Approved officer role is ssc-officer
+PASS: Approved officer /auth/me succeeds
+PASS: Approved officer /auth/me role is ssc-officer
+PASS: DSA staff logs in (200)
+PASS: DSA staff role is dsa-staff
+PASS: DSA staff /auth/me succeeds
+PASS: DSA staff /auth/me role is dsa-staff
+PASS: SCS staff logs in (200)
+PASS: SCS staff role is scs-staff
+PASS: SCS staff /auth/me succeeds
+PASS: SCS staff /auth/me role is scs-staff
+
+Cleaning up test users...
+
+20 assertions passed

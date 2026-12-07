@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Sanctions | ATTENDLY</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../../css/styles.css" rel="stylesheet">
+  <link href="../../css/dark-style.css" rel="stylesheet">
+  <link href="../../css/components.css" rel="stylesheet">
+  <style>
+    /* ── Sanction summary stats use the shared .stat-card component ── */
+
+    /* ── Severity policy tooltip ── */
+    .severity-policy-trigger {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border: 1px solid color-mix(in srgb, var(--brand-500) 45%, transparent);
+      border-radius: var(--radius-circle);
+      background: color-mix(in srgb, var(--color-bg-card) 95%, var(--brand-500));
+      color: var(--color-text-muted);
+      font-size: .65rem;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), color var(--transition-fast);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .severity-policy-trigger:hover {
+      border-color: var(--brand-500);
+      color: var(--brand-500);
+    }
+    .severity-policy-dropdown {
+      position: fixed;
+      width: min(440px, calc(100vw - 32px));
+      max-width: 480px;
+      box-sizing: border-box;
+      padding: 16px;
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-md);
+      background: var(--color-bg-card);
+      box-shadow: var(--shadow-card-hover);
+      z-index: 1060;
+      display: none;
+    }
+    .severity-policy-dropdown.open { display: block; }
+    .severity-policy-dropdown h4 {
+      margin: 0 0 10px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--color-text-heading);
+    }
+    .severity-policy-dropdown p {
+      margin: 0 0 10px;
+      font-size: .74rem;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+    .severity-steps {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: 12px 0 6px;
+      min-width: 0;
+    }
+    .severity-step {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: var(--radius-sm);
+      font-size: .65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+    .severity-step.warning { background: var(--color-bg-warning-light); color: var(--color-text-warning); }
+    .severity-step.probation { background: #fff0e0; color: var(--color-badge-probation); }
+    .severity-step.suspension { background: var(--color-bg-danger-light); color: var(--color-text-danger); }
+    .severity-arrow {
+      flex: 0 0 auto;
+      color: var(--color-text-muted);
+      font-size: .6rem;
+      padding: 0 2px;
+    }
+    @media (max-width: 420px) {
+      .severity-steps {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .severity-arrow {
+        align-self: center;
+        transform: rotate(90deg);
+      }
+    }
+
+    /* ── Expandable row ── */
+    .sanction-row { cursor: pointer; }
+    .sanction-row:hover { background: rgba(14, 159, 110, 0.06); }
+
+    [data-theme="dark"] .sanction-row:hover { background: rgba(79, 206, 159, 0.04); }
+    .sanction-expand-icon {
+      transition: transform var(--transition-fast);
+      font-size: .7rem;
+      color: var(--color-text-muted);
+    }
+    .sanction-row.expanded .sanction-expand-icon { transform: rotate(90deg); }
+    .sanction-detail-row { display: none; }
+    .sanction-detail-row.open { display: table-row; }
+    .sanction-detail-cell {
+      padding: 12px 20px 18px !important;
+      border-top: 0 !important;
+    }
+    .sanction-detail-content {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 320px);
+      column-gap: 56px;
+      row-gap: 22px;
+      justify-content: start;
+      padding: 20px;
+      border: 1px solid #b8dcc5;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #e8f5ee 0%, #d4edda 100%);
+    }
+
+    .records-card .student-table tbody tr.sanction-row > td {
+      padding-top: 18px;
+      padding-bottom: 18px;
+    }
+
+    [data-theme="dark"] .sanction-detail-content {
+      border-color: #2a3f33;
+      background: linear-gradient(135deg, #1a2920 0%, #1f3027 100%);
+    }
+    .detail-field label {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--color-text-muted);
+      font-size: .65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .detail-field span {
+      display: block;
+      color: var(--color-text-primary);
+      font-size: .78rem;
+    }
+    .detail-field.full-width {
+      grid-column: 1;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .sanction-detail-content {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="student-subpage-page dashboard-hover-accent">
+  <a href="#main-content" class="visually-hidden focusable">Skip to main content</a>
+  <div class="student-shell">
+    <aside class="role-sidebar">
+      <a class="role-brand" href="student-dashboard.html"><i class="bi bi-person-bounding-box"></i><span>ATTENDLY</span></a>
+      <div class="role-profile">
+        <div class="role-avatar ssc-avatar">JS</div>
+        <div><strong id="studentName">Student</strong><small>Student</small></div>
+      </div>
+      <nav class="role-nav" aria-label="Student navigation">
+        <a href="student-dashboard.html"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+        <a href="student-attendance.html"><i class="bi bi-calendar-check"></i> My attendance</a>
+        <a class="active" aria-current="page" href="student-sanctions.html"><i class="bi bi-shield-exclamation"></i> Sanctions</a>
+        <a href="student-profile.html"><i class="bi bi-person"></i> Profile</a>
+      </nav>
+      <div class="role-sidebar-footer">
+        <button class="role-sidebar-action logout-action" type="button" onclick="logout()"><i class="bi bi-box-arrow-left"></i> Log out</button>
+      </div>
+    </aside>
+
+    <main id="main-content" class="student-main">
+      <header class="student-topbar">
+        <div><span class="student-breadcrumb">Workspace /</span><strong>Sanctions</strong></div>
+        <div class="topbar-actions">
+          <button class="icon-button" type="button" aria-label="Notifications"><i class="bi bi-bell"></i></button>
+          <button class="icon-button" type="button" aria-label="Toggle theme" data-theme-toggle><i class="bi bi-moon" data-theme-icon></i></button>
+          <span class="topbar-date" id="todayLabel"></span>
+        </div>
+      </header>
+
+      <section class="subpage-intro">
+        <div>
+          <p class="section-kicker">Sanction history</p>
+          <h1 style="display:flex;align-items:center;gap:10px;">My sanctions
+            <button class="severity-policy-trigger" type="button" id="severityPolicyBtn" aria-label="Sanction policy info"><i class="bi bi-info"></i></button>
+          </h1>
+          <p class="intro-copy">Your standing is based on your total absences.</p>
+        </div>
+      </section>
+
+      <!-- Popover rendered outside flow so it never inherits ancestor transforms -->
+      <div class="severity-policy-dropdown" id="severityPolicyDropdown">
+        <h4><i class="bi bi-shield-exclamation" style="margin-right:4px;color:var(--color-badge-probation)"></i> Sanction policy</h4>
+        <p style="margin-bottom:0">Students with more than 3 total absences are automatically flagged for a sanction.</p>
+      </div>
+
+      <!-- Absence-based standing, computed by the server -->
+      <section class="dashboard-card records-card" style="margin-top:1.5rem;">
+        <div class="card-heading">
+          <h2>Attendance standing</h2>
+          <span class="card-menu"><i class="bi bi-shield-check"></i></span>
+        </div>
+        <div id="sanctionStatusBody" class="p-4" aria-live="polite">
+          <p class="text-muted mb-0">Loading your attendance standing…</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="position-fixed top-0 end-0 p-3"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/ui.js"></script>
+  <script src="../../js/components/status-badge.js"></script>
+  <script src="../../js/components/consequence-modal.js"></script>
+  <script src="../../js/student.js"></script>
+  <script>
+    /* ─────────────────────────────────────────
+       Student Sanctions — enhanced features
+       ───────────────────────────────────────── */
+    document.addEventListener('DOMContentLoaded', function () {
+      /* ── Severity policy tooltip ── */
+      var policyBtn = document.getElementById('severityPolicyBtn');
+      var policyDropdown = document.getElementById('severityPolicyDropdown');
+      if (policyBtn && policyDropdown) {
+        function positionPolicyDropdown() {
+          var rect = policyBtn.getBoundingClientRect();
+          var gap = 8;
+          var gutter = 16;
+          var popoverWidth = policyDropdown.getBoundingClientRect().width;
+          var maxLeft = Math.max(gutter, window.innerWidth - popoverWidth - gutter);
+          var left = Math.min(Math.max(rect.left, gutter), maxLeft);
+          policyDropdown.style.left = left + 'px';
+          policyDropdown.style.top = (rect.bottom + gap) + 'px';
+        }
+
+        policyBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = policyDropdown.classList.toggle('open');
+          if (isOpen) {
+            positionPolicyDropdown();
+          }
+        });
+        document.addEventListener('click', function () {
+          policyDropdown.classList.remove('open');
+        });
+        /* Reposition on scroll/resize while open */
+        window.addEventListener('scroll', function () {
+          if (policyDropdown.classList.contains('open')) {
+            positionPolicyDropdown();
+          }
+        }, { passive: true });
+        window.addEventListener('resize', function () {
+          if (policyDropdown.classList.contains('open')) positionPolicyDropdown();
+        });
+      }
+
+    });
+
+    </script>
+</body>
+</html>
