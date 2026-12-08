@@ -73,6 +73,26 @@ return [
         'checkout_close_minutes_after_end' => 60,
     ],
 
+    // ─── Rate limiting ───────────────────────────────────────────
+    // Set 'enabled' to false only for a load test; every route then skips
+    // the limiter entirely. The per-minute values are per IP or per account,
+    // as named.
+    'rate_limits' => [
+        'enabled' => true,
+        'login_ip_per_minute' => 200,
+        'login_account_per_minute' => 50,
+        'checkin_user_per_minute' => 300,
+    ],
+
+    // ─── Mail ────────────────────────────────────────────────────
+    // The attendance confirmation runs inside the check-in request. Turn it
+    // off for load tests, or queue it, so an SMTP round trip is never on the
+    // kiosk's critical path. timeout_seconds caps the SMTP connection.
+    'mail' => [
+        'attendance_confirmation' => true,
+        'timeout_seconds' => 10,
+    ],
+
     // ─── Integration Tokens ───────────────────────────────────────
     // It authenticates requests to the attendance SOAP service. Export it as
     // ATTENDLY_SOAP_TOKEN; it must be at least 32 characters and must not be

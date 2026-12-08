@@ -232,7 +232,7 @@ try {
     $db    = get_db();
     $repo  = new Repository($db, $config);
     $auth  = new Auth($db);
-    $limiter = new RateLimiter($db);
+    $limiter = new RateLimiter($db, ($config['rate_limits']['enabled'] ?? true) === true);
     $ctx   = ['repo' => $repo, 'auth' => $auth, 'limiter' => $limiter, 'method' => $method, 'config' => $config];
 
     // Synchronizer-token check for state-changing requests. Login, signup,

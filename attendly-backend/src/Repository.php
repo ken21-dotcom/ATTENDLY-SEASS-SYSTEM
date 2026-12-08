@@ -3418,7 +3418,9 @@ final class Repository
             }
         }
 
-        if ($action === 'in') {
+        // The confirmation email is synchronous SMTP work; a load test turns
+        // it off so the kiosk path measures the database, not the mail relay.
+        if ($action === 'in' && ($this->config['mail']['attendance_confirmation'] ?? true) === true) {
             try {
                 $scanNum = (int) ($attendance['scanNumber'] ?? 1);
                 if ($attendanceType !== 'four_point' || $scanNum === 1) {

@@ -8,12 +8,26 @@ use PDO;
 
 final class RateLimiter
 {
-    public function __construct(private PDO $db)
+    /**
+     * $enabled is false only when config rate_limits.enabled is false, which
+     * a load test sets so throttling never masks the numbers under test. It
+     * defaults on, so a missing config key cannot silently disable it.
+     */
+    public function __construct(private PDO $db, private bool $enabled = true)
     {
+    }
+
+    public function isEnabled(): bool
+    {
+        return $this->enabled;
     }
 
     public function consume(string $scope, string $subject, int $limit, int $windowSeconds): void
     {
+        if (!$this->enabled) {
+            return;
+        }
+
         // ✅ FIX: Strict validation to ensure safe integer values
         $limit = max(1, min(10000, $limit));
         $windowSeconds = max(1, min(86400, $windowSeconds));

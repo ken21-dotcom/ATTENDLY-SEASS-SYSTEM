@@ -51,6 +51,9 @@ final class Mailer
             $port             = (int) ($config['smtp_port'] ?? 587);
             $mail->Port       = $port;
             $mail->SMTPSecure = ($port === 465) ? PHPMailer::ENCRYPTION_SMTPS : PHPMailer::ENCRYPTION_STARTTLS;
+            // PHPMailer defaults to 300 s. A kiosk check-in must not wait that
+            // long on a slow relay, so the cap is explicit and configurable.
+            $mail->Timeout = max(1, (int) ($config['mail']['timeout_seconds'] ?? 10));
 
             // Sender and Recipient
             $mail->setFrom($config['email_from'] ?? ($config['smtp_user'] ?? ''), 'ATTENDLY');

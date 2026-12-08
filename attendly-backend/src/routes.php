@@ -44,7 +44,12 @@ function attendly_route(string $path, string $method, array $ctx): array
      */
     $fingerprintCheckIn = function () use ($repo, $auth, $ctx): array {
         $officer = $auth->requireRole(['admin', 'ssc-officer']);
-        $ctx['limiter']->consume('fingerprint-checkin-user', (string) $officer['id'], 300, 60);
+        $ctx['limiter']->consume(
+            'fingerprint-checkin-user',
+            (string) $officer['id'],
+            (int) ($ctx['config']['rate_limits']['checkin_user_per_minute'] ?? 300),
+            60
+        );
 
         $body = Response::body();
         $action = strtolower(trim((string) ($body['action'] ?? 'in')));
@@ -506,7 +511,12 @@ function attendly_route(string $path, string $method, array $ctx): array
         ['POST', '/attendance/fingerprint', $fingerprintCheckIn],
         ['POST', '/attendance/manual', function () use ($repo, $auth, $ctx): array {
             $officer = $auth->requireRole(['admin', 'ssc-officer']);
-            $ctx['limiter']->consume('manual-checkin-user', (string) $officer['id'], 300, 60);
+            $ctx['limiter']->consume(
+                'manual-checkin-user',
+                (string) $officer['id'],
+                (int) ($ctx['config']['rate_limits']['checkin_user_per_minute'] ?? 300),
+                60
+            );
 
             $body = Response::body();
             $action = strtolower(trim((string) ($body['action'] ?? 'in')));
