@@ -77,9 +77,19 @@ function attendly_route(string $path, string $method, array $ctx): array
     $routes = [
         // ── Health ──
         ['GET', '/health', function () use ($ctx): array {
+            // Prove the database answers, not just that PHP is running. A
+            // load test uses this to separate app failures from DB failures.
+            try {
+                get_db()->query('SELECT 1');
+            } catch (\Throwable $dbError) {
+                error_log('[health] database check failed: ' . $dbError->getMessage());
+                Response::fail('database_unavailable', 'Database connectivity check failed.', 503);
+            }
+
             $tunables = $ctx['config']['tunables'] ?? [];
             return [
                 'status' => 'ok',
+                'database' => 'ok',
                 'checkinOpenMinutesBefore' => (int) ($tunables['checkin_open_minutes_before'] ?? 30),
                 'checkinCloseMinutesAfter' => (int) ($tunables['checkin_close_minutes_after'] ?? 360),
                 'checkoutOpenMinutesBeforeEnd' => (int) ($tunables['checkout_open_minutes_before_end'] ?? 60),

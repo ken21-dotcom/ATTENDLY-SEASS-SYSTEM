@@ -262,5 +262,10 @@ try {
 } catch (Throwable $e) {
     // Never leak a stack trace or SQL fragment to the client.
     error_log('[attendly] ' . $e->getMessage());
+    // A health probe reports an unreachable database as 503, including when
+    // the connection fails before routing. Other routes keep the 500 envelope.
+    if ($path === '/health') {
+        Response::fail('database_unavailable', 'Database connectivity check failed.', 503);
+    }
     Response::fail('server_error', 'An unexpected error occurred.', 500);
 }
