@@ -23,6 +23,17 @@ final class Auth
 {
     private ?LoginThrottle $throttle = null;
 
+    /**
+     * Per-request cache for currentUser().
+     *
+     * The front controller resolves the session user once to enforce a
+     * pending password change, and the route handler resolves it again via
+     * requireRole(). Caching turns that into one lookup instead of two on
+     * every authenticated request.
+     */
+    private bool $currentUserResolved = false;
+    private ?array $resolvedCurrentUser = null;
+
     public function __construct(private PDO $db)
     {
     }
@@ -43,7 +54,7 @@ final class Auth
         $stmt = $this->db->prepare(
             'SELECT id, public_id, role, email, display_name, password_hash, status, must_change_password,
                     scope_school, scope_program
-             FROM users WHERE LOWER(email) = :email LIMIT 1'
+             FROM users WHERE email = :email LIMIT 1'
         );
         $stmt->execute(['email' => $email]);
         $user = $stmt->fetch();
@@ -117,6 +128,11 @@ final class Auth
         $_SESSION['user_id'] = $safe['id'];
         $_SESSION['role']    = $safe['role'];
 
+        // Seed the request cache so a later currentUser() does not re-read
+        // the row with the new session in place.
+        $this->currentUserResolved = true;
+        $this->resolvedCurrentUser = $safe;
+
         return $safe;
     }
 
@@ -127,6 +143,8 @@ final class Auth
     {
         init_session();
         destroy_session();
+        $this->currentUserResolved = true;
+        $this->resolvedCurrentUser = null;
     }
 
     /**
@@ -167,10 +185,15 @@ final class Auth
      */
     public function currentUser(): ?array
     {
+        if ($this->currentUserResolved) {
+            return $this->resolvedCurrentUser;
+        }
+
         init_session();
         $id = $_SESSION['user_id'] ?? null;
         if ($id === null) {
-            return null;
+            $this->currentUserResolved = true;
+            return $this->resolvedCurrentUser = null;
         }
 
         $stmt = $this->db->prepare(
@@ -193,7 +216,8 @@ final class Auth
                 (string) $user['email']
             );
         }
-        return $this->safeUser($user);
+        $this->currentUserResolved = true;
+        return $this->resolvedCurrentUser = $this->safeUser($user);
     }
 
     /**
